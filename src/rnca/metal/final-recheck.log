@@ -1,0 +1,12 @@
+test_dynamic_recall_and_strict_precision (test_metal_backend.MetalAcceptance.test_dynamic_recall_and_strict_precision) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.098s
+
+OK
+test_runtime_undefined_read_checks (test_metal_backend.MetalAcceptance.test_runtime_undefined_read_checks) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.114s
+
+OK

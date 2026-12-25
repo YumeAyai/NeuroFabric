@@ -1,0 +1,32 @@
+; Store a bit field, compare logical and arithmetic shifts, and classify it.
+.machine RNCA
+.version 0.1
+.object @word : i32 exact
+.entry main
+main:
+    SHL %top, 1, 31
+    OR %word, %top, 165
+    WRITE @word, %word
+    COMMIT
+    JMP inspect
+inspect:
+    READ %word, @word
+    AND %low, %word, 255
+    XOR %toggle, %low, 15
+    NOT %inverse, %toggle
+    SHR %logical, %word, 31
+    SAR %arithmetic, %word, 31
+    CMP.UGT %above, %word, 255
+    CMP.LT %negative, %word, 0
+    AND %valid, %above, %negative
+    BR %valid, report, invalid
+report:
+    OUT %low
+    OUT %toggle
+    OUT %inverse
+    OUT %logical
+    OUT %arithmetic
+    HALT
+invalid:
+    OUT 0
+    HALT

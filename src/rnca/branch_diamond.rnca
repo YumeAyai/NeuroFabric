@@ -1,0 +1,23 @@
+.machine RNCA
+.version 0.1
+.object @result : i32 exact
+.entry main
+main:
+    IN %input
+    CMP.GT %positive, %input, 0
+    BR %positive, then, else
+then:
+    ADD %incremented, %input, 10
+    WRITE @result, %incremented
+    JMP join
+else:
+    SUB %decremented, %input, 10
+    WRITE @result, %decremented
+    JMP join
+join:
+    READ %before, @result
+    OUT %before
+    COMMIT
+    READ %after, @result
+    OUT %after
+    HALT

@@ -1,0 +1,6 @@
+{"progress": "fibonacci", "results": {"cpu_numpy": 786.3720210152678, "grouped_mps_host_control": 30.438999994657934, "metal_device_control": 2.233374980278313}}
+{"progress": "factorial", "results": {"cpu_numpy": 1049.0957084693946, "grouped_mps_host_control": 95.59687451110221, "metal_device_control": 2.1946665074210614}}
+{"progress": "gcd", "results": {"cpu_numpy": 5451.082771003712, "grouped_mps_host_control": 118.64368748501875, "metal_device_control": 5.342916498193517}}
+{"progress": "bit_operations", "results": {"cpu_numpy": 87.82310449169017, "grouped_mps_host_control": 9.741750516695902, "metal_device_control": 2.0810000132769346}}
+{"progress": "branch_diamond", "results": {"cpu_numpy": 51.87541650957428, "grouped_mps_host_control": 2.0758754981216043, "metal_device_control": 1.4962915156502277}}
+{"done": true, "strict_session": {"cpu_reference": 26.54520800570026, "metal_gpu_session_cpu_fp64": 3.2753539853729308}}

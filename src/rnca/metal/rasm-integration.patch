@@ -1,0 +1,31 @@
+--- a/src/rnca/rasm.py
++++ b/src/rnca/rasm.py
+@@ -238,6 +238,19 @@
+ def run(source,device="cpu",limit=10000,input_bytes=b"",speculate=False,metrics=None,engine="legacy"):
+     if engine not in {"legacy", "fused", "persistent"}:
+         raise ValueError("unknown execution engine")
++    if device == "mps":
++        if engine not in {"legacy", "persistent"} or speculate:
++            raise ValueError("Metal supports device control without speculation")
++        backend_dir = Path(__file__).resolve().parent / "metal"
++        if not backend_dir.is_dir():
++            raise ValueError("Metal backend is not installed alongside rasm.py")
++        if str(backend_dir) not in sys.path:
++            sys.path.insert(0, str(backend_dir))
++        from metal_backend import run as run_metal
++        result = run_metal(source, limit=limit, input_bytes=input_bytes, metrics=metrics)
++        if result["error"]:
++            raise ValueError(f"Metal machine error {result['error']}")
++        return result["output"]
+     if device != "cuda" and engine != "legacy":
+         raise ValueError("GPU engines require device=cuda")
+     if engine == "persistent" and speculate:
+@@ -323,7 +336,7 @@
+     sys.modules.setdefault("rasm",sys.modules[__name__])
+     parser=argparse.ArgumentParser(description=__doc__)
+     parser.add_argument("program",type=Path)
+-    parser.add_argument("--device",choices=("cpu","cuda"),default="cpu")
++    parser.add_argument("--device",choices=("cpu","cuda","mps"),default="cpu")
+     parser.add_argument("--engine", choices=("legacy", "fused", "persistent"), default="legacy")
+     parser.add_argument("--input",type=Path,help="raw byte input stream")
+     parser.add_argument("--speculate",action="store_true",help="merge eligible short CUDA branches")

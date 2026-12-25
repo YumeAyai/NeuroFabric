@@ -1,0 +1,183 @@
+{
+  "renderer": "llvmpipe (LLVM 19.1.7, 128 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 | software",
+  "tests": {
+    "sequences": 1000,
+    "seed": 12345,
+    "assertions": {
+      "empty or stale slot": 4,
+      "values_and_commits": 5495,
+      "zero divisor": 535,
+      "modulus too large": 1,
+      "overflow": 2,
+      "parser_rejections": 8,
+      "false": 533,
+      "true": 467
+    },
+    "mismatches": 0
+  },
+  "benchmark": {
+    "cases": 100,
+    "mean": {
+      "split": {
+        "nodes": 9.0,
+        "active": 9.0,
+        "upload": 116.0,
+        "readback": 84.0,
+        "dispatches": 3.0,
+        "request_positions": 109.0,
+        "reply_positions": 40.89,
+        "positions": 149.89,
+        "transfer": 200.0
+      },
+      "guarded": {
+        "nodes": 16.0,
+        "active": 13.0,
+        "upload": 132.0,
+        "readback": 48.0,
+        "dispatches": 2.0,
+        "request_positions": 94.0,
+        "reply_positions": 27.89,
+        "positions": 121.89,
+        "transfer": 180.0
+      },
+      "factored": {
+        "nodes": 13.0,
+        "active": 12.0,
+        "upload": 112.0,
+        "readback": 48.0,
+        "dispatches": 2.0,
+        "request_positions": 94.0,
+        "reply_positions": 27.89,
+        "positions": 121.89,
+        "transfer": 160.0
+      },
+      "all_known": {
+        "nodes": 12.0,
+        "active": 11.0,
+        "upload": 88.0,
+        "readback": 36.0,
+        "dispatches": 1.0,
+        "request_positions": 90.0,
+        "reply_positions": 13.89,
+        "positions": 103.89,
+        "transfer": 124.0
+      }
+    },
+    "stateful_python": {
+      "request_positions": 94.0,
+      "reply_positions": 27.89,
+      "positions": 121.89
+    },
+    "saving_pct_vs_split": {
+      "nodes": -44.44,
+      "active": -33.33,
+      "upload": 3.45,
+      "readback": 42.86,
+      "dispatches": 33.33,
+      "request_positions": 13.76,
+      "reply_positions": 31.79,
+      "positions": 18.68,
+      "transfer": 20.0
+    },
+    "first": {
+      "split": [
+        [
+          "r0=534439589175*154335349840",
+          "OK",
+          {
+            "nodes": 3,
+            "active": 3,
+            "upload": 52,
+            "readback": 12,
+            "dispatches": 1
+          }
+        ],
+        [
+          "r0%7",
+          "0",
+          {
+            "nodes": 3,
+            "active": 3,
+            "upload": 32,
+            "readback": 36,
+            "dispatches": 1
+          }
+        ],
+        [
+          "r0%97",
+          "21",
+          {
+            "nodes": 3,
+            "active": 3,
+            "upload": 32,
+            "readback": 36,
+            "dispatches": 1
+          }
+        ]
+      ],
+      "guarded": [
+        [
+          "r0=534439589175*154335349840",
+          "OK",
+          {
+            "nodes": 3,
+            "active": 3,
+            "upload": 52,
+            "readback": 12,
+            "dispatches": 1
+          }
+        ],
+        [
+          "r0%97 if r0%7<3 else r0%89",
+          "21",
+          {
+            "nodes": 13,
+            "active": 10,
+            "upload": 80,
+            "readback": 36,
+            "dispatches": 1
+          }
+        ]
+      ],
+      "factored": [
+        [
+          "r0=534439589175*154335349840",
+          "OK",
+          {
+            "nodes": 3,
+            "active": 3,
+            "upload": 52,
+            "readback": 12,
+            "dispatches": 1
+          }
+        ],
+        [
+          "r0%97 if r0%7<3 else r0%89",
+          "21",
+          {
+            "nodes": 10,
+            "active": 9,
+            "upload": 60,
+            "readback": 36,
+            "dispatches": 1
+          }
+        ]
+      ],
+      "all_known": [
+        [
+          "(534439589175*154335349840)%(97 if (534439589175*154335349840)%7<3 else 89)",
+          "21",
+          {
+            "nodes": 12,
+            "active": 11,
+            "upload": 88,
+            "readback": 36,
+            "dispatches": 1
+          }
+        ]
+      ]
+    },
+    "scope": "Scripted P3 positions, actual GL API payload bytes. No LM inference or hardware speed claim."
+  },
+  "shader_dispatches": 6837
+}

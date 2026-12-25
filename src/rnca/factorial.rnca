@@ -1,0 +1,14 @@
+.machine RNCA
+.version 0.1
+.entry main
+main:
+    ADD %acc, 0, 1
+    ADD %i, 0, 7
+loop:
+    MUL %acc, %acc, %i
+    SUB %i, %i, 1
+    CMP.GT %more, %i, 1
+    BR %more, loop, exit
+exit:
+    OUT %acc
+    HALT

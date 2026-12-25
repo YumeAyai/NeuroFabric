@@ -1,0 +1,31 @@
+.machine RNCA
+.version 0.1
+.contract exact_state {
+    semantics = exact
+}
+.object @a : i32 exact
+.object @b : i32 exact
+.object @n : i32 exact
+.entry main
+
+main:
+    WRITE @a, 0
+    WRITE @b, 1
+    WRITE @n, 10
+    COMMIT
+loop:
+    READ %a, @a
+    READ %b, @b
+    READ %n, @n
+    ADD %next, %a, %b
+    SUB %count, %n, 1
+    WRITE @a, %b
+    WRITE @b, %next
+    WRITE @n, %count
+    COMMIT
+    CMP.GT %cond, %count, 0
+    BR %cond, loop, exit
+exit:
+    READ %result, @a
+    OUT %result
+    HALT

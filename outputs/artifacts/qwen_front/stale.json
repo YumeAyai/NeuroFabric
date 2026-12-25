@@ -1,0 +1,10 @@
+{
+  "device": "Intel integrated GPU | OpenGL 4.6 (Core Profile) Mesa | /dev/dri/renderD*",
+  "omitted_store": {
+    "ticket": 2,
+    "channel": 50
+  },
+  "error": -5,
+  "register_invalidated": true,
+  "new_session_clean": true
+}

@@ -1,0 +1,25 @@
+.machine RNCA
+.version 0.1
+.object @phi_v1 : i32 exact
+.entry main
+main:
+    ADD %var_x, 17, 0
+    ADD %var_y, 5, 0
+    CMP.GT %t2, %var_x, %var_y
+    BR %t2, then3, else4
+then3:
+    MUL %t6, %var_x, 2
+    SUB %t7, %t6, %var_y
+    ADD %x8, %t7, 0
+    WRITE @phi_v1, %x8
+    JMP join5
+else4:
+    ADD %x9, %var_y, 0
+    WRITE @phi_v1, %x9
+    JMP join5
+join5:
+    COMMIT
+    READ %var_x, @phi_v1
+    ADD %return10, %var_x, 0
+    OUT %return10
+    HALT

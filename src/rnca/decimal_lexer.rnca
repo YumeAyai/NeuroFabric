@@ -1,0 +1,34 @@
+; Scan ASCII unsigned decimal runs. Emit one i32 word per run, modulo 2^32.
+; Non-digits delimit runs. IN returns -1 after the last byte.
+.machine RNCA
+.version 0.1
+.entry main
+main:
+    ADD %value, 0, 0
+    ADD %active, 0, 0
+read:
+    IN %byte
+    CMP.EQ %eof, %byte, -1
+    BR %eof, finish, classify
+classify:
+    CMP.GE %lower, %byte, 48
+    CMP.LE %upper, %byte, 57
+    AND %digit, %lower, %upper
+    BR %digit, accumulate, delimiter
+accumulate:
+    SUB %digit_value, %byte, 48
+    MUL %scaled, %value, 10
+    ADD %value, %scaled, %digit_value
+    ADD %active, 0, 1
+    JMP read
+delimiter:
+    BR %active, flush, read
+flush:
+    OUT %value
+    JMP main
+finish:
+    BR %active, tail, exit
+tail:
+    OUT %value
+exit:
+    HALT

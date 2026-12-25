@@ -1,0 +1,20 @@
+test_all_alu_weight_parity (test_metal_backend.MetalAcceptance.test_all_alu_weight_parity) ... ok
+test_array_and_linked_list (test_metal_backend.MetalAcceptance.test_array_and_linked_list) ... ok
+test_commit_survives_later_strict_failure (test_metal_backend.MetalAcceptance.test_commit_survives_later_strict_failure) ... ok
+test_div_mod_extended_randomized (test_metal_backend.MetalAcceptance.test_div_mod_extended_randomized) ... ok
+test_dynamic_recall_and_strict_precision (test_metal_backend.MetalAcceptance.test_dynamic_recall_and_strict_precision) ... ok
+test_empty_input_budget_and_uncommitted (test_metal_backend.MetalAcceptance.test_empty_input_budget_and_uncommitted) ... ok
+test_fp64_predicate_below_float32_resolution (test_metal_backend.MetalAcceptance.test_fp64_predicate_below_float32_resolution) ... ok
+test_gcd_dynamic_input (test_metal_backend.MetalAcceptance.test_gcd_dynamic_input) ... ok
+test_generation_types_and_exhaustion (test_metal_backend.MetalAcceptance.test_generation_types_and_exhaustion) ... ok
+test_nonorthogonal_strict_and_query (test_metal_backend.MetalAcceptance.test_nonorthogonal_strict_and_query) ... ok
+test_original_integer_programs (test_metal_backend.MetalAcceptance.test_original_integer_programs) ... ok
+test_prior_commit_survives_budget_and_traps (test_metal_backend.MetalAcceptance.test_prior_commit_survives_budget_and_traps) ... ok
+test_retired_generation_and_recall_tie (test_metal_backend.MetalAcceptance.test_retired_generation_and_recall_tie) ... ok
+test_runtime_undefined_read_checks (test_metal_backend.MetalAcceptance.test_runtime_undefined_read_checks) ... ok
+test_session_cross_program_and_rollback (test_metal_backend.MetalAcceptance.test_session_cross_program_and_rollback) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 55.214s
+
+OK

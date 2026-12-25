@@ -1,0 +1,31 @@
+; Approximate tensor profile. All persistent object values are reads of S.
+STATE 2, 3
+CONST %ka, [1, 0, 0]
+CONST %kb, [1, 1, 0]
+CONST %kc, [0, 1, 1]
+CONST %A, [[1, 2], [3, 4]]
+CONST %B, [[2, 0], [0, 3]]
+CONST %initial, [2, 4]
+CONST %weights, [0.5, 0.5]
+CONTRACT stable, {"read_error":1e-9,"protect_drift":1e-9,"global_drift":1e-8}
+
+ALLOC @a, %ka
+WRITE @a, %initial
+COMMIT stable
+ALLOC @b, %kb
+PROTECT @a
+MATMUL %matrix, %A, %B
+OUT %matrix
+VMUL %value, %initial, %initial
+WRITE @b, %value
+COMMIT stable
+READ %a, @a
+READ %b, @b
+OUT %a
+OUT %b
+COMPOSE %query, %weights, @a, @b
+PROJECT %aggregate, %query
+OUT %aggregate
+FREE @b
+ALLOC @b, %kc
+HALT

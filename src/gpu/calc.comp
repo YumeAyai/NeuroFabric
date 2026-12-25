@@ -1,0 +1,303 @@
+#version 430 core
+// Parallel across independent expression nodes. Each value is a signed
+// coefficient and a positive denominator. All arithmetic uses int32.
+layout(local_size_x=32) in;
+layout(location=0) uniform ivec3 batch; // task offset, width, scratch start
+struct Big { int d[17]; int n, neg, scale, err; };
+layout(std430,binding=0) readonly buffer Jobs { ivec4 task[]; };
+layout(std430,binding=1) readonly buffer InputText { int ascii[]; };
+layout(std430,binding=2) buffer State { Big v[]; };
+const int B=10000;
+int fault=0, s;
+
+void init(int r,int x) {
+    v[r].n=x==0?0:1;
+    v[r].d[0]=x;
+    v[r].scale=0;
+    v[r].neg=0;
+    v[r].err=0;
+}
+int limb(int r,int i) { return i<v[r].n?v[r].d[i]:0; }
+void trim(int r) {
+    int n=v[r].n;
+    while(n>0 && v[r].d[n-1]==0) --n;
+    v[r].n=n;
+    if(n==0) v[r].neg=0;
+}
+void cp(int dst,int a) {
+    for(int i=0;i<v[a].n;++i) v[dst].d[i]=v[a].d[i];
+    v[dst].n=v[a].n;
+    v[dst].neg=v[a].neg;
+    v[dst].scale=v[a].scale;
+    v[dst].err=v[a].err;
+}
+int digits(int a) {
+    int n=v[a].n;
+    if(n==0) return 1;
+    int x=v[a].d[n-1];
+    return 4*n-(x>=1000?0:x>=100?1:x>=10?2:3);
+}
+bool isOne(int a) { return v[a].n==1 && v[a].d[0]==1; }
+void literal(int dst,int off,int len) {
+    init(dst,0);
+    int power=1,k=0,count=0;
+    for(int i=len-1;i>=0;--i) {
+        int x=ascii[off+i];
+        if(x==46) { v[dst].scale=count; continue; }
+        if(++count>62 || x<48 || x>57) { fault=1; return; }
+        if(power==1) v[dst].d[k]=0;
+        v[dst].d[k]+=(x-48)*power;
+        power*=10;
+        if(power==B) { power=1; ++k; }
+    }
+    v[dst].n=k+int(power!=1);
+    trim(dst);
+}
+int cmp(int a,int b) {
+    if(v[a].n!=v[b].n) return v[a].n-v[b].n;
+    for(int i=v[a].n-1;i>=0;--i)
+        if(v[a].d[i]!=v[b].d[i]) return v[a].d[i]-v[b].d[i];
+    return 0;
+}
+// Allows dst==a when subtracting a smaller magnitude.
+void minusMag(int dst,int a,int b) {
+    int borrow=0;
+    for(int i=0;i<v[a].n;++i) {
+        int x=v[a].d[i]-limb(b,i)-borrow;
+        borrow=int(x<0);
+        v[dst].d[i]=x+borrow*B;
+    }
+    v[dst].n=v[a].n;
+    trim(dst);
+}
+void add(int dst,int a,int b,bool sub) {
+    init(dst,0);
+    if(fault!=0) return;
+    int na=v[a].neg, nb=v[b].neg ^ int(sub && v[b].n!=0);
+    if(na==nb) {
+        if(max(digits(a),digits(b))>=62) { fault=1; return; }
+        int n=max(v[a].n,v[b].n),carry=0;
+        for(int i=0;i<n;++i) {
+            int x=limb(a,i)+limb(b,i)+carry;
+            v[dst].d[i]=x%B;
+            carry=x/B;
+        }
+        if(carry>0) v[dst].d[n++]=carry;
+        v[dst].n=n;
+        v[dst].neg=na;
+    } else {
+        bool swap=cmp(a,b)<0;
+        v[dst].neg=swap?nb:na;
+        minusMag(dst,swap?b:a,swap?a:b);
+    }
+}
+void mul(int dst,int a,int b) {
+    init(dst,0);
+    if(fault!=0) return;
+    if(digits(a)+digits(b)>62) { fault=1; return; }
+    if(v[a].n==0 || v[b].n==0) return;
+    int carry=0, n=v[a].n+v[b].n;
+    // At most 16 products per diagonal, below INT32_MAX even with carry.
+    for(int i=0;i<n;++i) {
+        int z=carry;
+        for(int j=max(0,i-v[b].n+1);j<min(v[a].n,i+1);++j)
+            z+=v[a].d[j]*v[b].d[i-j];
+        v[dst].d[i]=z%B;
+        carry=z/B;
+    }
+    v[dst].n=n;
+    v[dst].neg=v[a].neg^v[b].neg;
+    trim(dst);
+}
+void timesSmall(int dst,int a,int m,int shift) {
+    init(dst,0);
+    int carry=0;
+    for(int i=0;i<shift;++i) v[dst].d[i]=0;
+    for(int i=0;i<v[a].n;++i) {
+        int x=v[a].d[i]*m+carry;
+        v[dst].d[i+shift]=x%B;
+        carry=x/B;
+    }
+    int n=v[a].n+shift;
+    if(carry>0) v[dst].d[n++]=carry;
+    v[dst].n=n;
+    trim(dst);
+}
+void alignScale(int dst,int a,int sc) {
+    int k=sc-v[a].scale;
+    if(k+digits(a)>62) { init(dst,0); fault=1; return; }
+    int m=(k%4==0?1:k%4==1?10:k%4==2?100:1000);
+    timesSmall(dst,a,m,k/4);
+    v[dst].neg=v[a].neg;
+}
+// Exact unsigned long division. Binary search a quotient limb in [0,B).
+void divrem(int q,int r,int a,int b) {
+    init(q,0);
+    init(r,0);
+    if(fault!=0 || v[b].n==0) { fault=1; return; }
+    int t=s+13,n=v[a].n;
+    v[q].n=n;
+    if(v[b].n==1) {
+        int rem=0;
+        for(int i=n-1;i>=0;--i) {
+            int z=rem*B+v[a].d[i];
+            v[q].d[i]=z/v[b].d[0];
+            rem=z%v[b].d[0];
+        }
+        init(r,rem);
+    } else {
+        for(int i=n-1;i>=0;--i) {
+            for(int j=v[r].n;j>0;--j) v[r].d[j]=v[r].d[j-1];
+            v[r].d[0]=v[a].d[i];
+            ++v[r].n;
+            trim(r);
+            int lo=0,hi=B;
+            if(cmp(r,b)>=0) {
+                while(hi-lo>1) {
+                    int mid=(lo+hi)/2;
+                    timesSmall(t,b,mid,0);
+                    if(cmp(t,r)<=0) lo=mid; else hi=mid;
+                }
+                timesSmall(t,b,lo,0);
+                minusMag(r,r,t);
+            }
+            v[q].d[i]=lo;
+        }
+    }
+    trim(q);
+}
+void gcdBig(int dst,int a,int b) {
+    int x=s+9,y=s+10,r=s+11;
+    cp(x,a); cp(y,b);
+    // Fewer than 310 Euclidean iterations for operands below 10^62.
+    for(int j=0;j<310 && v[y].n>0 && fault==0;++j) {
+        divrem(s+12,r,x,y);
+        int old=x; x=y; y=r; r=old;
+    }
+    if(v[y].n!=0) fault=1;
+    cp(dst,x); v[dst].neg=0;
+}
+void rational(int dst,int a,int b,int op) {
+    int n=s+2,d=s+3,g=s+4;
+    if(op==47) {
+        if(v[b].n==0) { fault=1; return; }
+        if(isOne(b+1)) cp(n,a); else mul(n,a,b+1);
+        if(isOne(a+1)) cp(d,b); else mul(d,a+1,b);
+    } else {
+        if(op==42) mul(n,a,b);
+        else {
+            if(isOne(b+1)) cp(s,a); else mul(s,a,b+1);
+            if(isOne(a+1)) cp(s+1,b); else mul(s+1,b,a+1);
+            add(n,s,s+1,op==45);
+        }
+        if(isOne(a+1)) cp(d,b+1);
+        else if(isOne(b+1)) cp(d,a+1);
+        else mul(d,a+1,b+1);
+    }
+    if(fault!=0 || v[n].n==0) return;
+    gcdBig(g,n,d);
+    divrem(dst,s+6,n,g);
+    divrem(dst+1,s+6,d,g);
+    v[dst].neg=v[n].neg^v[d].neg;
+}
+void powerBig(int dst,int a,int b) {
+    if(v[b].neg!=0 || digits(b)>3) { fault=1; return; }
+    int e=limb(b,0);
+    init(dst,1);
+    cp(s,a);
+    while(e>0 && fault==0) {
+        if((e&1)!=0) { mul(s+1,dst,s); cp(dst,s+1); }
+        e>>=1;
+        if(e>0) { mul(s+1,s,s); cp(s,s+1); }
+    }
+}
+void integerDiv(int dst,int a,int b,bool modOnly) {
+    divrem(s,s+1,a,b);
+    if(fault!=0) return;
+    int neg=v[a].neg^v[b].neg;
+    if(neg!=0 && v[s+1].n>0) {
+        init(s+2,1);
+        add(s+3,s,s+2,false);
+        cp(s,s+3);
+        init(s+4,0);
+        minusMag(s+4,b,s+1);
+        cp(s+1,s+4);
+    }
+    cp(dst,modOnly?s+1:s);
+    if(v[dst].n>0) v[dst].neg=modOnly?v[b].neg:neg;
+}
+// Raw RV32 word jobs. Immediates arrive already decoded and sign extended.
+uint word(int op,uint x,uint y) {
+    uint hi,lo;
+    umulExtended(x,y,hi,lo);
+    bool nx=int(x)<0,ny=int(y)<0;
+    uint ax=nx?0u-x:x, ay=ny?0u-y:y;
+    uint div=ax/max(ay,1u),rem=ax%max(ay,1u);
+    switch(op) {
+        case 0: return x+y;
+        case 1: return x-y;
+        case 2: return x<<(y&31u);
+        case 3: return x>>(y&31u);
+        case 4: return uint(int(x)>>(y&31u));
+        case 5: return uint(int(x)<int(y));
+        case 6: return uint(x<y);
+        case 7: return x^y;
+        case 8: return x|y;
+        case 9: return x&y;
+        case 10: return lo;
+        case 11: return hi-(nx?y:0u)-(ny?x:0u);
+        case 12: return hi-(nx?y:0u);
+        case 13: return hi;
+        case 14: return y==0u?0xffffffffu:(nx!=ny?0u-div:div);
+        case 15: return y==0u?0xffffffffu:x/max(y,1u);
+        case 16: return y==0u?x:(nx?0u-rem:rem);
+        case 17: return y==0u?x:x%max(y,1u);
+        case 18: return (x<<1u)+y;
+        case 19: return (x<<2u)+y;
+        case 20: return (x<<3u)+y;
+        case 21: return uint(x==y);
+        case 22: return uint(x!=y);
+        case 23: return uint(int(x)>=int(y));
+        case 24: return uint(x>=y);
+    }
+    return 0u;
+}
+void main() {
+    int lane=int(gl_GlobalInvocationID.x);
+    if(lane>=batch.y) return;
+    s=batch.z+16*lane;
+    ivec4 job=task[batch.x+lane];
+    int op=job.x,dst=2*job.w;
+    if(op>=256) {
+        v[dst].d[0]=int(word(op-256,uint(job.y),uint(job.z)));
+        v[dst].err=77;
+        return;
+    }
+    int a=2*job.y,b=2*job.z;
+    init(dst,0); init(dst+1,1);
+    if(op==76) literal(dst,job.y,job.z);
+    else if(v[a].err!=0 || v[b].err!=0) fault=1;
+    else if(op==110) {
+        cp(dst,a); cp(dst+1,a+1);
+        v[dst].neg^=int(v[dst].n>0);
+    } else {
+        int scale=max(v[a].scale,v[b].scale);
+        bool frac=!isOne(a+1)||!isOne(b+1);
+        if(frac || op==47) {
+            if(scale!=0 || !(op==43||op==45||op==42||op==47)) fault=1;
+            else rational(dst,a,b,op);
+        } else if(op==43||op==45) {
+            alignScale(s,a,scale); alignScale(s+1,b,scale);
+            add(dst,s,s+1,op==45);
+            v[dst].scale=scale;
+        } else if(op==42) {
+            mul(dst,a,b);
+            v[dst].scale=v[a].scale+v[b].scale;
+        } else if(scale!=0) fault=1;
+        else if(op==103) gcdBig(dst,a,b);
+        else if(op==94) powerBig(dst,a,b);
+        else if(op==102||op==37) integerDiv(dst,a,b,op==37);
+        else fault=1;
+    }
+    v[dst].err=fault;
+}

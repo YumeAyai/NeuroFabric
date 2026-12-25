@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.mypy_cache/
+.pytest_cache/
+
+# Native build output
+*.o
+*.so
+*.dylib
+*.d
+build/
+
+# Base model checkpoint (not redistributed; see README for the download)
+work/qwen-base/model.safetensors
+work/qwen-base/model-*.safetensors
+work/qwen-base/*.bin
+work/qwen-base/*.pt
+
+# Locally installed Python dependencies
+work/torchdeps/
+work/hfdeps/
+work/tokenizer22/
+
+# Editor / OS
+.DS_Store
+.vscode/
+.idea/
+*.swp

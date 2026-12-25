@@ -1,0 +1,89 @@
+#version 430 core
+// One session, one request. A pure SSA region, followed by a single commit.
+layout(local_size_x=1) in;
+layout(std430,binding=0) readonly buffer Request { uint seq, count, dest, expect; uint code[]; };
+layout(std430,binding=1) buffer Store { uint slots[]; };
+layout(std430,binding=2) writeonly buffer Reply { uint echo, error, executed; uint digits[]; };
+const uint B=10000u;
+const uint NONE=8u;
+struct Number { uint d[6]; };
+Number reg[65]; // SSA 0 is the entry predicate. An inactive result is zero.
+bool nonzero(uint r) {
+    for (int j=0;j<6;j++) if (reg[r].d[j]!=0u) return true;
+    return false;
+}
+void main() {
+    uint fault=0u, ops=0u, cursor=0u;
+    for(uint i=1u;i<=count;i++) {
+        uint word=code[cursor++], k=cursor;
+        uint op=word&15u, guard=(word>>4u)&127u;
+        uint a=(word>>11u)&127u, b=(word>>18u)&127u, c=word>>25u;
+        // Consume the whole record even for inactive instructions.
+        if(op==9u) cursor+=3u;
+        if(op==1u) cursor++;
+        for(int j=0;j<6;j++) reg[i].d[j]=0u;
+        // An inactive parent also zeros its guarded inverse predicate.
+        if (guard!=0u && !nonzero(guard)) continue;
+        ops++;
+        if(op==0u) {
+            reg[i].d[0]=word>>11u;
+        } else if(op==9u) {
+            for(uint j=0u;j<3u;j++) {
+                reg[i].d[2u*j]=code[k+j]&65535u;
+                reg[i].d[2u*j+1u]=code[k+j]>>16u;
+            }
+        } else if(op==1u) {
+            b=code[k];
+            if (b==0u || slots[a*7u]!=b) { fault=1u; break; }
+            for(uint j=0u;j<6u;j++) reg[i].d[j]=slots[a*7u+1u+j];
+        } else if(op==2u) {
+            uint carry=0u;
+            for (int j=0;j<6;j++) {
+                uint x=reg[a].d[j]+reg[b].d[j]+carry;
+                reg[i].d[j]=x%B;
+                carry=x/B;
+            }
+            if(carry!=0u) fault=2u;
+        } else if(op==3u) {
+            // Max column sum < 6*10^8 + 60000. No uint32 wrap.
+            uint carry=0u;
+            for(int j=0;j<11;j++) {
+                uint x=carry;
+                for(int t=max(0,j-5);t<=min(j,5);t++) x+=reg[a].d[t]*reg[b].d[j-t];
+                if(j<6) reg[i].d[j]=x%B;
+                else if(x!=0u) fault=2u;
+                carry=x/B;
+            }
+        } else if(op==4u) {
+            for(int j=1;j<6;j++) if(reg[b].d[j]!=0u) fault=3u;
+            if(fault!=0u) break;
+            uint m=reg[b].d[0], rem=0u;
+            if(m==0u) { fault=4u; break; }
+            for(int j=5;j>=0;j--) rem=(rem*B+reg[a].d[j])%m;
+            reg[i].d[0]=rem;
+        } else if(op==5u) {
+            for(int j=5;j>=0;j--) {
+                if(reg[a].d[j]==reg[b].d[j]) continue;
+                reg[i].d[0]=uint(reg[a].d[j]<reg[b].d[j]); break;
+            }
+        } else if(op==6u) {
+            uint pick=nonzero(a)?b:c;
+            for(int j=0;j<6;j++) reg[i].d[j]=reg[pick].d[j];
+        } else if(op==7u) {
+            reg[i].d[0]=uint(!nonzero(a));
+        } else if(op==8u) {
+            for(int j=0;j<6;j++) reg[i].d[j]=reg[a].d[j];
+        } else { fault=5u; }
+        if(fault!=0u) break;
+    }
+    if(fault==0u && dest!=NONE) {
+        uint pos=dest*7u;
+        if(slots[pos]!=expect || expect==0xffffffffu) fault=1u;
+        else {
+            for(uint j=0u;j<6u;j++) slots[pos+1u+j]=reg[count].d[j];
+            slots[pos]=expect+1u;
+        }
+    }
+    if(dest==NONE) for(int j=0;j<6;j++) digits[j]=(fault==0u)?reg[count].d[j]:0u;
+    echo=seq; error=fault; executed=ops;
+}

@@ -1,0 +1,1547 @@
+{
+  "ADD": {
+    "dims": 178,
+    "nodes": 113,
+    "levels": 3,
+    "min_nodes_per_level": 32,
+    "max_nodes_per_level": 48,
+    "total_terms": 1224,
+    "max_terms_per_node": 60,
+    "total_sparse_entries": 11196,
+    "node_levels": [
+      {
+        "level": 2,
+        "nodes": 48,
+        "terms": 928
+      },
+      {
+        "level": 4,
+        "nodes": 33,
+        "terms": 264
+      },
+      {
+        "level": 6,
+        "nodes": 32,
+        "terms": 32
+      }
+    ]
+  },
+  "MUL": {
+    "dims": 2626,
+    "nodes": 2561,
+    "levels": 20,
+    "min_nodes_per_level": 32,
+    "max_nodes_per_level": 663,
+    "total_terms": 4632,
+    "max_terms_per_node": 60,
+    "total_sparse_entries": 26977,
+    "node_levels": [
+      {
+        "level": 2,
+        "nodes": 663,
+        "terms": 798
+      },
+      {
+        "level": 4,
+        "nodes": 320,
+        "terms": 505
+      },
+      {
+        "level": 6,
+        "nodes": 284,
+        "terms": 383
+      },
+      {
+        "level": 8,
+        "nodes": 224,
+        "terms": 349
+      },
+      {
+        "level": 10,
+        "nodes": 200,
+        "terms": 275
+      },
+      {
+        "level": 12,
+        "nodes": 160,
+        "terms": 245
+      },
+      {
+        "level": 14,
+        "nodes": 124,
+        "terms": 163
+      },
+      {
+        "level": 16,
+        "nodes": 96,
+        "terms": 153
+      },
+      {
+        "level": 18,
+        "nodes": 81,
+        "terms": 105
+      },
+      {
+        "level": 20,
+        "nodes": 64,
+        "terms": 104
+      },
+      {
+        "level": 22,
+        "nodes": 40,
+        "terms": 40
+      },
+      {
+        "level": 24,
+        "nodes": 32,
+        "terms": 64
+      },
+      {
+        "level": 26,
+        "nodes": 32,
+        "terms": 32
+      },
+      {
+        "level": 28,
+        "nodes": 32,
+        "terms": 64
+      },
+      {
+        "level": 30,
+        "nodes": 32,
+        "terms": 32
+      },
+      {
+        "level": 32,
+        "nodes": 32,
+        "terms": 64
+      },
+      {
+        "level": 34,
+        "nodes": 32,
+        "terms": 32
+      },
+      {
+        "level": 36,
+        "nodes": 48,
+        "terms": 928
+      },
+      {
+        "level": 38,
+        "nodes": 33,
+        "terms": 264
+      },
+      {
+        "level": 40,
+        "nodes": 32,
+        "terms": 32
+      }
+    ]
+  },
+  "DIV": {
+    "dims": 6710,
+    "nodes": 6645,
+    "levels": 135,
+    "min_nodes_per_level": 1,
+    "max_nodes_per_level": 98,
+    "total_terms": 82298,
+    "max_terms_per_node": 60,
+    "total_sparse_entries": 731524,
+    "node_levels": [
+      {
+        "level": 2,
+        "nodes": 98,
+        "terms": 1858
+      },
+      {
+        "level": 4,
+        "nodes": 66,
+        "terms": 528
+      },
+      {
+        "level": 6,
+        "nodes": 64,
+        "terms": 128
+      },
+      {
+        "level": 8,
+        "nodes": 96,
+        "terms": 1856
+      },
+      {
+        "level": 10,
+        "nodes": 66,
+        "terms": 528
+      },
+      {
+        "level": 12,
+        "nodes": 1,
+        "terms": 3
+      },
+      {
+        "level": 14,
+        "nodes": 32,
+        "terms": 64
+      },
+      {
+        "level": 16,
+        "nodes": 96,
+        "terms": 1856
+      },
+      {
+        "level": 18,
+        "nodes": 66,
+        "terms": 528
+      },
+      {
+        "level": 20,
+        "nodes": 1,
+        "terms": 3
+      },
+      {
+        "level": 22,
+        "nodes": 32,
+        "terms": 64
+      },
+      {
+        "level": 24,
+        "nodes": 96,
+        "terms": 1856
+      },
+      {
+        "level": 26,
+        "nodes": 66,
+        "terms": 528
+      },
+      {
+        "level": 28,
+        "nodes": 1,
+        "terms": 3
+      },
+      {
+        "level": 30,
+        "nodes": 32,
+        "terms": 64
+      },
+      {
+        "level": 32,
+        "nodes": 96,
+        "terms": 1856
+      },
+      {
+        "level": 34,
+        "nodes": 66,
+        "terms": 528
+      },
+      {
+        "level": 36,
+        "nodes": 1,
+        "terms": 3
+      },
+      {
+        "level": 38,
+        "nodes": 38,
+        "terms": 180
+      },
+      {
+        "level": 40,
+        "nodes": 96,
+        "terms": 1856
+      },
+      {
+        "level": 42,
+        "nodes": 66,
+        "terms": 528
+      },
+      {
+        "level": 44,
+        "nodes": 1,
+        "terms": 3
+      },
+      {
+        "level": 46,
+        "nodes": 32,
+        "terms": 64
+      },
+      {
+        "level": 48,
+        "nodes": 96,
+        "terms": 1856
+      },
+      {
+        "level": 50,
+        "nodes": 66,
+        "terms": 528
+      },
+      {
+        "level": 52,
+        "nodes": 1,
+        "terms": 3
+      },
+      {
+        "level": 54,
+        "nodes": 32,
+        "terms": 64
+      },
+      {
+        "level": 56,
+        "nodes": 96,
+        "terms": 1856
+      },
+      {
+        "level": 58,
+        "nodes": 66,
+        "terms": 528
+      },
+      {
+        "level": 60,
+        "nodes": 1,
+        "terms": 3
+      },
+      {
+        "level": 62,
+        "nodes": 32,
+        "terms": 64
+      },
+      {
+        "level": 64,
+        "nodes": 96,
+        "terms": 1856
+      },
+      {
+        "level": 66,
+        "nodes": 66,
+        "terms": 528
+      },
+      {
+        "level": 68,
+        "nodes": 1,
+        "terms": 3
+      },
+      {
+        "level": 70,
+        "nodes": 38,
+        "terms": 180
+      },
+      {
+        "level": 72,
+        "nodes": 96,
+        "terms": 1856
+      },
+      {
+        "level": 74,
+        "nodes": 66,
+        "terms": 528
+      },
+      {
+        "level": 76,
+        "nodes": 1,
+        "terms": 3
+      },
+      {
+        "level": 78,
+        "nodes": 32,
+        "terms": 64
+      },
+      {
+        "level": 80,
+        "nodes": 96,
+        "terms": 1856
+      },
+      {
+        "level": 82,
+        "nodes": 66,
+        "terms": 528
+      },
+      {
+        "level": 84,
+        "nodes": 1,
+        "terms": 3
+      },
+      {
+        "level": 86,
+        "nodes": 32,
+        "terms": 64
+      },
+      {
+        "level": 88,
+        "nodes": 96,
+        "terms": 1856
+      },
+      {
+        "level": 90,
+        "nodes": 66,
+        "terms": 528
+      },
+      {
+        "level": 92,
+        "nodes": 1,
+        "terms": 3
+      },
+      {
+        "level": 94,
+        "nodes": 32,
+        "terms": 64
+      },
+      {
+        "level": 96,
+        "nodes": 96,
+        "terms": 1856
+      },
+      {
+        "level": 98,
+        "nodes": 66,
+        "terms": 528
+      },
+      {
+        "level": 100,
+        "nodes": 1,
+        "terms": 3
+      },
+      {
+        "level": 102,
+        "nodes": 38,
+        "terms": 180
+      },
+      {
+        "level": 104,
+        "nodes": 96,
+        "terms": 1856
+      },
+      {
+        "level": 106,
+        "nodes": 66,
+        "terms": 528
+      },
+      {
+        "level": 108,
+        "nodes": 1,
+        "terms": 3
+      },
+      {
+        "level": 110,
+        "nodes": 32,
+        "terms": 64
+      },
+      {
+        "level": 112,
+        "nodes": 96,
+        "terms": 1856
+      },
+      {
+        "level": 114,
+        "nodes": 66,
+        "terms": 528
+      },
+      {
+        "level": 116,
+        "nodes": 1,
+        "terms": 3
+      },
+      {
+        "level": 118,
+        "nodes": 32,
+        "terms": 64
+      },
+      {
+        "level": 120,
+        "nodes": 96,
+        "terms": 1856
+      },
+      {
+        "level": 122,
+        "nodes": 66,
+        "terms": 528
+      },
+      {
+        "level": 124,
+        "nodes": 1,
+        "terms": 3
+      },
+      {
+        "level": 126,
+        "nodes": 32,
+        "terms": 64
+      },
+      {
+        "level": 128,
+        "nodes": 96,
+        "terms": 1856
+      },
+      {
+        "level": 130,
+        "nodes": 66,
+        "terms": 528
+      },
+      {
+        "level": 132,
+        "nodes": 1,
+        "terms": 3
+      },
+      {
+        "level": 134,
+        "nodes": 38,
+        "terms": 180
+      },
+      {
+        "level": 136,
+        "nodes": 96,
+        "terms": 1856
+      },
+      {
+        "level": 138,
+        "nodes": 66,
+        "terms": 528
+      },
+      {
+        "level": 140,
+        "nodes": 1,
+        "terms": 3
+      },
+      {
+        "level": 142,
+        "nodes": 32,
+        "terms": 64
+      },
+      {
+        "level": 144,
+        "nodes": 96,
+        "terms": 1856
+      },
+      {
+        "level": 146,
+        "nodes": 66,
+        "terms": 528
+      },
+      {
+        "level": 148,
+        "nodes": 1,
+        "terms": 3
+      },
+      {
+        "level": 150,
+        "nodes": 32,
+        "terms": 64
+      },
+      {
+        "level": 152,
+        "nodes": 96,
+        "terms": 1856
+      },
+      {
+        "level": 154,
+        "nodes": 66,
+        "terms": 528
+      },
+      {
+        "level": 156,
+        "nodes": 1,
+        "terms": 3
+      },
+      {
+        "level": 158,
+        "nodes": 32,
+        "terms": 64
+      },
+      {
+        "level": 160,
+        "nodes": 96,
+        "terms": 1856
+      },
+      {
+        "level": 162,
+        "nodes": 66,
+        "terms": 528
+      },
+      {
+        "level": 164,
+        "nodes": 1,
+        "terms": 3
+      },
+      {
+        "level": 166,
+        "nodes": 38,
+        "terms": 180
+      },
+      {
+        "level": 168,
+        "nodes": 96,
+        "terms": 1856
+      },
+      {
+        "level": 170,
+        "nodes": 66,
+        "terms": 528
+      },
+      {
+        "level": 172,
+        "nodes": 1,
+        "terms": 3
+      },
+      {
+        "level": 174,
+        "nodes": 32,
+        "terms": 64
+      },
+      {
+        "level": 176,
+        "nodes": 96,
+        "terms": 1856
+      },
+      {
+        "level": 178,
+        "nodes": 66,
+        "terms": 528
+      },
+      {
+        "level": 180,
+        "nodes": 1,
+        "terms": 3
+      },
+      {
+        "level": 182,
+        "nodes": 32,
+        "terms": 64
+      },
+      {
+        "level": 184,
+        "nodes": 96,
+        "terms": 1856
+      },
+      {
+        "level": 186,
+        "nodes": 66,
+        "terms": 528
+      },
+      {
+        "level": 188,
+        "nodes": 1,
+        "terms": 3
+      },
+      {
+        "level": 190,
+        "nodes": 32,
+        "terms": 64
+      },
+      {
+        "level": 192,
+        "nodes": 96,
+        "terms": 1856
+      },
+      {
+        "level": 194,
+        "nodes": 66,
+        "terms": 528
+      },
+      {
+        "level": 196,
+        "nodes": 1,
+        "terms": 3
+      },
+      {
+        "level": 198,
+        "nodes": 38,
+        "terms": 180
+      },
+      {
+        "level": 200,
+        "nodes": 96,
+        "terms": 1856
+      },
+      {
+        "level": 202,
+        "nodes": 66,
+        "terms": 528
+      },
+      {
+        "level": 204,
+        "nodes": 1,
+        "terms": 3
+      },
+      {
+        "level": 206,
+        "nodes": 32,
+        "terms": 64
+      },
+      {
+        "level": 208,
+        "nodes": 96,
+        "terms": 1856
+      },
+      {
+        "level": 210,
+        "nodes": 66,
+        "terms": 528
+      },
+      {
+        "level": 212,
+        "nodes": 1,
+        "terms": 3
+      },
+      {
+        "level": 214,
+        "nodes": 32,
+        "terms": 64
+      },
+      {
+        "level": 216,
+        "nodes": 96,
+        "terms": 1856
+      },
+      {
+        "level": 218,
+        "nodes": 66,
+        "terms": 528
+      },
+      {
+        "level": 220,
+        "nodes": 1,
+        "terms": 3
+      },
+      {
+        "level": 222,
+        "nodes": 32,
+        "terms": 64
+      },
+      {
+        "level": 224,
+        "nodes": 96,
+        "terms": 1856
+      },
+      {
+        "level": 226,
+        "nodes": 66,
+        "terms": 528
+      },
+      {
+        "level": 228,
+        "nodes": 1,
+        "terms": 3
+      },
+      {
+        "level": 230,
+        "nodes": 38,
+        "terms": 180
+      },
+      {
+        "level": 232,
+        "nodes": 96,
+        "terms": 1856
+      },
+      {
+        "level": 234,
+        "nodes": 66,
+        "terms": 528
+      },
+      {
+        "level": 236,
+        "nodes": 1,
+        "terms": 3
+      },
+      {
+        "level": 238,
+        "nodes": 32,
+        "terms": 64
+      },
+      {
+        "level": 240,
+        "nodes": 96,
+        "terms": 1856
+      },
+      {
+        "level": 242,
+        "nodes": 66,
+        "terms": 528
+      },
+      {
+        "level": 244,
+        "nodes": 1,
+        "terms": 3
+      },
+      {
+        "level": 246,
+        "nodes": 32,
+        "terms": 64
+      },
+      {
+        "level": 248,
+        "nodes": 96,
+        "terms": 1856
+      },
+      {
+        "level": 250,
+        "nodes": 66,
+        "terms": 528
+      },
+      {
+        "level": 252,
+        "nodes": 1,
+        "terms": 3
+      },
+      {
+        "level": 254,
+        "nodes": 32,
+        "terms": 64
+      },
+      {
+        "level": 256,
+        "nodes": 96,
+        "terms": 1856
+      },
+      {
+        "level": 258,
+        "nodes": 66,
+        "terms": 528
+      },
+      {
+        "level": 260,
+        "nodes": 1,
+        "terms": 3
+      },
+      {
+        "level": 262,
+        "nodes": 38,
+        "terms": 180
+      },
+      {
+        "level": 264,
+        "nodes": 33,
+        "terms": 264
+      },
+      {
+        "level": 266,
+        "nodes": 32,
+        "terms": 64
+      },
+      {
+        "level": 268,
+        "nodes": 32,
+        "terms": 64
+      },
+      {
+        "level": 270,
+        "nodes": 32,
+        "terms": 32
+      }
+    ]
+  },
+  "MOD": {
+    "dims": 6676,
+    "nodes": 6611,
+    "levels": 135,
+    "min_nodes_per_level": 1,
+    "max_nodes_per_level": 96,
+    "total_terms": 82232,
+    "max_terms_per_node": 60,
+    "total_sparse_entries": 731086,
+    "node_levels": [
+      {
+        "level": 2,
+        "nodes": 96,
+        "terms": 1856
+      },
+      {
+        "level": 4,
+        "nodes": 66,
+        "terms": 528
+      },
+      {
+        "level": 6,
+        "nodes": 64,
+        "terms": 128
+      },
+      {
+        "level": 8,
+        "nodes": 96,
+        "terms": 1856
+      },
+      {
+        "level": 10,
+        "nodes": 66,
+        "terms": 528
+      },
+      {
+        "level": 12,
+        "nodes": 1,
+        "terms": 3
+      },
+      {
+        "level": 14,
+        "nodes": 32,
+        "terms": 64
+      },
+      {
+        "level": 16,
+        "nodes": 96,
+        "terms": 1856
+      },
+      {
+        "level": 18,
+        "nodes": 66,
+        "terms": 528
+      },
+      {
+        "level": 20,
+        "nodes": 1,
+        "terms": 3
+      },
+      {
+        "level": 22,
+        "nodes": 32,
+        "terms": 64
+      },
+      {
+        "level": 24,
+        "nodes": 96,
+        "terms": 1856
+      },
+      {
+        "level": 26,
+        "nodes": 66,
+        "terms": 528
+      },
+      {
+        "level": 28,
+        "nodes": 1,
+        "terms": 3
+      },
+      {
+        "level": 30,
+        "nodes": 32,
+        "terms": 64
+      },
+      {
+        "level": 32,
+        "nodes": 96,
+        "terms": 1856
+      },
+      {
+        "level": 34,
+        "nodes": 66,
+        "terms": 528
+      },
+      {
+        "level": 36,
+        "nodes": 1,
+        "terms": 3
+      },
+      {
+        "level": 38,
+        "nodes": 32,
+        "terms": 64
+      },
+      {
+        "level": 40,
+        "nodes": 96,
+        "terms": 1856
+      },
+      {
+        "level": 42,
+        "nodes": 66,
+        "terms": 528
+      },
+      {
+        "level": 44,
+        "nodes": 1,
+        "terms": 3
+      },
+      {
+        "level": 46,
+        "nodes": 32,
+        "terms": 64
+      },
+      {
+        "level": 48,
+        "nodes": 96,
+        "terms": 1856
+      },
+      {
+        "level": 50,
+        "nodes": 66,
+        "terms": 528
+      },
+      {
+        "level": 52,
+        "nodes": 1,
+        "terms": 3
+      },
+      {
+        "level": 54,
+        "nodes": 32,
+        "terms": 64
+      },
+      {
+        "level": 56,
+        "nodes": 96,
+        "terms": 1856
+      },
+      {
+        "level": 58,
+        "nodes": 66,
+        "terms": 528
+      },
+      {
+        "level": 60,
+        "nodes": 1,
+        "terms": 3
+      },
+      {
+        "level": 62,
+        "nodes": 32,
+        "terms": 64
+      },
+      {
+        "level": 64,
+        "nodes": 96,
+        "terms": 1856
+      },
+      {
+        "level": 66,
+        "nodes": 66,
+        "terms": 528
+      },
+      {
+        "level": 68,
+        "nodes": 1,
+        "terms": 3
+      },
+      {
+        "level": 70,
+        "nodes": 32,
+        "terms": 64
+      },
+      {
+        "level": 72,
+        "nodes": 96,
+        "terms": 1856
+      },
+      {
+        "level": 74,
+        "nodes": 66,
+        "terms": 528
+      },
+      {
+        "level": 76,
+        "nodes": 1,
+        "terms": 3
+      },
+      {
+        "level": 78,
+        "nodes": 32,
+        "terms": 64
+      },
+      {
+        "level": 80,
+        "nodes": 96,
+        "terms": 1856
+      },
+      {
+        "level": 82,
+        "nodes": 66,
+        "terms": 528
+      },
+      {
+        "level": 84,
+        "nodes": 1,
+        "terms": 3
+      },
+      {
+        "level": 86,
+        "nodes": 32,
+        "terms": 64
+      },
+      {
+        "level": 88,
+        "nodes": 96,
+        "terms": 1856
+      },
+      {
+        "level": 90,
+        "nodes": 66,
+        "terms": 528
+      },
+      {
+        "level": 92,
+        "nodes": 1,
+        "terms": 3
+      },
+      {
+        "level": 94,
+        "nodes": 32,
+        "terms": 64
+      },
+      {
+        "level": 96,
+        "nodes": 96,
+        "terms": 1856
+      },
+      {
+        "level": 98,
+        "nodes": 66,
+        "terms": 528
+      },
+      {
+        "level": 100,
+        "nodes": 1,
+        "terms": 3
+      },
+      {
+        "level": 102,
+        "nodes": 32,
+        "terms": 64
+      },
+      {
+        "level": 104,
+        "nodes": 96,
+        "terms": 1856
+      },
+      {
+        "level": 106,
+        "nodes": 66,
+        "terms": 528
+      },
+      {
+        "level": 108,
+        "nodes": 1,
+        "terms": 3
+      },
+      {
+        "level": 110,
+        "nodes": 32,
+        "terms": 64
+      },
+      {
+        "level": 112,
+        "nodes": 96,
+        "terms": 1856
+      },
+      {
+        "level": 114,
+        "nodes": 66,
+        "terms": 528
+      },
+      {
+        "level": 116,
+        "nodes": 1,
+        "terms": 3
+      },
+      {
+        "level": 118,
+        "nodes": 32,
+        "terms": 64
+      },
+      {
+        "level": 120,
+        "nodes": 96,
+        "terms": 1856
+      },
+      {
+        "level": 122,
+        "nodes": 66,
+        "terms": 528
+      },
+      {
+        "level": 124,
+        "nodes": 1,
+        "terms": 3
+      },
+      {
+        "level": 126,
+        "nodes": 32,
+        "terms": 64
+      },
+      {
+        "level": 128,
+        "nodes": 96,
+        "terms": 1856
+      },
+      {
+        "level": 130,
+        "nodes": 66,
+        "terms": 528
+      },
+      {
+        "level": 132,
+        "nodes": 1,
+        "terms": 3
+      },
+      {
+        "level": 134,
+        "nodes": 32,
+        "terms": 64
+      },
+      {
+        "level": 136,
+        "nodes": 96,
+        "terms": 1856
+      },
+      {
+        "level": 138,
+        "nodes": 66,
+        "terms": 528
+      },
+      {
+        "level": 140,
+        "nodes": 1,
+        "terms": 3
+      },
+      {
+        "level": 142,
+        "nodes": 32,
+        "terms": 64
+      },
+      {
+        "level": 144,
+        "nodes": 96,
+        "terms": 1856
+      },
+      {
+        "level": 146,
+        "nodes": 66,
+        "terms": 528
+      },
+      {
+        "level": 148,
+        "nodes": 1,
+        "terms": 3
+      },
+      {
+        "level": 150,
+        "nodes": 32,
+        "terms": 64
+      },
+      {
+        "level": 152,
+        "nodes": 96,
+        "terms": 1856
+      },
+      {
+        "level": 154,
+        "nodes": 66,
+        "terms": 528
+      },
+      {
+        "level": 156,
+        "nodes": 1,
+        "terms": 3
+      },
+      {
+        "level": 158,
+        "nodes": 32,
+        "terms": 64
+      },
+      {
+        "level": 160,
+        "nodes": 96,
+        "terms": 1856
+      },
+      {
+        "level": 162,
+        "nodes": 66,
+        "terms": 528
+      },
+      {
+        "level": 164,
+        "nodes": 1,
+        "terms": 3
+      },
+      {
+        "level": 166,
+        "nodes": 32,
+        "terms": 64
+      },
+      {
+        "level": 168,
+        "nodes": 96,
+        "terms": 1856
+      },
+      {
+        "level": 170,
+        "nodes": 66,
+        "terms": 528
+      },
+      {
+        "level": 172,
+        "nodes": 1,
+        "terms": 3
+      },
+      {
+        "level": 174,
+        "nodes": 32,
+        "terms": 64
+      },
+      {
+        "level": 176,
+        "nodes": 96,
+        "terms": 1856
+      },
+      {
+        "level": 178,
+        "nodes": 66,
+        "terms": 528
+      },
+      {
+        "level": 180,
+        "nodes": 1,
+        "terms": 3
+      },
+      {
+        "level": 182,
+        "nodes": 32,
+        "terms": 64
+      },
+      {
+        "level": 184,
+        "nodes": 96,
+        "terms": 1856
+      },
+      {
+        "level": 186,
+        "nodes": 66,
+        "terms": 528
+      },
+      {
+        "level": 188,
+        "nodes": 1,
+        "terms": 3
+      },
+      {
+        "level": 190,
+        "nodes": 32,
+        "terms": 64
+      },
+      {
+        "level": 192,
+        "nodes": 96,
+        "terms": 1856
+      },
+      {
+        "level": 194,
+        "nodes": 66,
+        "terms": 528
+      },
+      {
+        "level": 196,
+        "nodes": 1,
+        "terms": 3
+      },
+      {
+        "level": 198,
+        "nodes": 32,
+        "terms": 64
+      },
+      {
+        "level": 200,
+        "nodes": 96,
+        "terms": 1856
+      },
+      {
+        "level": 202,
+        "nodes": 66,
+        "terms": 528
+      },
+      {
+        "level": 204,
+        "nodes": 1,
+        "terms": 3
+      },
+      {
+        "level": 206,
+        "nodes": 32,
+        "terms": 64
+      },
+      {
+        "level": 208,
+        "nodes": 96,
+        "terms": 1856
+      },
+      {
+        "level": 210,
+        "nodes": 66,
+        "terms": 528
+      },
+      {
+        "level": 212,
+        "nodes": 1,
+        "terms": 3
+      },
+      {
+        "level": 214,
+        "nodes": 32,
+        "terms": 64
+      },
+      {
+        "level": 216,
+        "nodes": 96,
+        "terms": 1856
+      },
+      {
+        "level": 218,
+        "nodes": 66,
+        "terms": 528
+      },
+      {
+        "level": 220,
+        "nodes": 1,
+        "terms": 3
+      },
+      {
+        "level": 222,
+        "nodes": 32,
+        "terms": 64
+      },
+      {
+        "level": 224,
+        "nodes": 96,
+        "terms": 1856
+      },
+      {
+        "level": 226,
+        "nodes": 66,
+        "terms": 528
+      },
+      {
+        "level": 228,
+        "nodes": 1,
+        "terms": 3
+      },
+      {
+        "level": 230,
+        "nodes": 32,
+        "terms": 64
+      },
+      {
+        "level": 232,
+        "nodes": 96,
+        "terms": 1856
+      },
+      {
+        "level": 234,
+        "nodes": 66,
+        "terms": 528
+      },
+      {
+        "level": 236,
+        "nodes": 1,
+        "terms": 3
+      },
+      {
+        "level": 238,
+        "nodes": 32,
+        "terms": 64
+      },
+      {
+        "level": 240,
+        "nodes": 96,
+        "terms": 1856
+      },
+      {
+        "level": 242,
+        "nodes": 66,
+        "terms": 528
+      },
+      {
+        "level": 244,
+        "nodes": 1,
+        "terms": 3
+      },
+      {
+        "level": 246,
+        "nodes": 32,
+        "terms": 64
+      },
+      {
+        "level": 248,
+        "nodes": 96,
+        "terms": 1856
+      },
+      {
+        "level": 250,
+        "nodes": 66,
+        "terms": 528
+      },
+      {
+        "level": 252,
+        "nodes": 1,
+        "terms": 3
+      },
+      {
+        "level": 254,
+        "nodes": 32,
+        "terms": 64
+      },
+      {
+        "level": 256,
+        "nodes": 96,
+        "terms": 1856
+      },
+      {
+        "level": 258,
+        "nodes": 66,
+        "terms": 528
+      },
+      {
+        "level": 260,
+        "nodes": 1,
+        "terms": 3
+      },
+      {
+        "level": 262,
+        "nodes": 32,
+        "terms": 64
+      },
+      {
+        "level": 264,
+        "nodes": 48,
+        "terms": 928
+      },
+      {
+        "level": 266,
+        "nodes": 33,
+        "terms": 264
+      },
+      {
+        "level": 268,
+        "nodes": 32,
+        "terms": 64
+      },
+      {
+        "level": 270,
+        "nodes": 32,
+        "terms": 32
+      }
+    ]
+  },
+  "CMP.GT": {
+    "dims": 148,
+    "nodes": 83,
+    "levels": 4,
+    "min_nodes_per_level": 1,
+    "max_nodes_per_level": 48,
+    "total_terms": 1196,
+    "max_terms_per_node": 60,
+    "total_sparse_entries": 11061,
+    "node_levels": [
+      {
+        "level": 2,
+        "nodes": 48,
+        "terms": 928
+      },
+      {
+        "level": 4,
+        "nodes": 33,
+        "terms": 264
+      },
+      {
+        "level": 6,
+        "nodes": 1,
+        "terms": 3
+      },
+      {
+        "level": 8,
+        "nodes": 1,
+        "terms": 1
+      }
+    ]
+  }
+}

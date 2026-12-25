@@ -1,0 +1,14 @@
+.machine RNCA
+.version 0.1
+.entry main
+main:
+    ADD %a, 0, 1071
+    ADD %b, 0, 462
+loop:
+    MOD %r, %a, %b
+    ADD %a, %b, 0
+    ADD %b, %r, 0
+    BR %b, loop, exit
+exit:
+    OUT %a
+    HALT

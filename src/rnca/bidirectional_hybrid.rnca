@@ -1,0 +1,26 @@
+.object @step : i32 exact
+.entry main
+main:
+    WRITE @step, 1
+    UPDATE 0
+    UPDATE 1
+    COMMIT
+    QUERY.GT %predicate, 0, 10
+    BR %predicate, high, low
+high:
+    READ %step, @step
+    ADD %next, %step, 1
+    WRITE @step, %next
+    UPDATE 2
+    COMMIT
+    PROJECT
+    OUT %next
+    HALT
+low:
+    READ %step, @step
+    SUB %next, %step, 1
+    WRITE @step, %next
+    COMMIT
+    PROJECT
+    OUT %next
+    HALT

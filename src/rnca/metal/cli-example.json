@@ -1,0 +1,20 @@
+{
+  "error": 0,
+  "output": [
+    55
+  ],
+  "projection": [
+    0.0
+  ],
+  "machine_launches": 1,
+  "fp64_services": 0,
+  "branch_readbacks": 0,
+  "instructions": 117,
+  "cpu_fp64_seconds": 0.0,
+  "integer_state": [
+    55,
+    89,
+    0
+  ],
+  "cpu_parity": true
+}

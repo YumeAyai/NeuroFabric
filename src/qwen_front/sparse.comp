@@ -1,0 +1,93 @@
+#version 430 core
+// One ordered event per dispatch. All FFN intermediates stay in shared memory.
+layout(local_size_x=128) in;
+layout(std430,binding=0) readonly buffer Program { int p[]; };
+layout(std430,binding=1) readonly buffer Lookup { int cls[]; };
+layout(std430,binding=2) readonly buffer InputIds { int ids[]; };
+layout(std430,binding=3) writeonly buffer Output { uvec2 result[]; };
+layout(std430,binding=4) coherent buffer Registers { float saved[]; };
+layout(location=0) uniform ivec4 event; // index, register offset, fresh, read-only
+layout(location=1) uniform ivec4 offsets; // fields, count, outputs, stages
+layout(location=3) uniform uint ticket;
+layout(location=2) uniform int direct; // ablation only, recompute FFN dots
+shared float x[2048];
+shared float dots[512];
+shared uint tags[49];
+
+float gather_row(int a) {
+    int start=p[a], end=start+p[a+1];
+    precise float sum=0.0;
+    for(int k=start;k<end;k++){
+        int z=p[k];
+        sum+=x[z&65535]*float(z>>16);
+    }
+    return sum;
+}
+
+void main() {
+    int i=int(gl_LocalInvocationIndex);
+    if(i<49 && event.w==0){
+        uint tok=uint(ids[event.x*50+i]);
+        tags[i]=tok<uint(cls.length()) ? (1u<<uint(cls[tok])) : 0u;
+    }
+    for(int j=i+1;j<2048;j+=128) x[j]=0.0;
+    if(i==0) x[0]=1.0;
+    memoryBarrierShared();
+    barrier();
+    // A pure read bypasses all input-dependent work and the write gate.
+    if(event.w!=0){
+        // The constant "always print units" mask lives in layer 1.
+        // Accept stays zero. All other output channels are in layer 11.
+        if(i==0) x[p[offsets.z+50]]=1.0;
+        int node=p[offsets.w+4*10+2];
+        if(i<98) x[p[node+2*i]]=event.z!=0 ? 0.0 : saved[event.y+i];
+    } else for(int j=i;j<offsets.y;j+=128){
+        int a=offsets.x+j*3;
+        x[p[a+1]]=float((tags[p[a]]&uint(p[a+2]))!=0u);
+    }
+    memoryBarrierShared();
+    barrier();
+    for(int s=(event.w!=0 ? 11 : 0);s<12;s++){
+        int t=offsets.w+4*s;
+        int row=p[t], count=p[t+1], node=p[t+2], n=p[t+3];
+        if(direct==0 || s==10)
+            for(int j=i;j<count;j+=128) dots[j]=gather_row(row+2*j);
+        memoryBarrierShared();
+        barrier();
+        if(s==10){
+            // q is always row zero, beta=1, no decay. The last V bit is
+            // valid and the key is positive exactly when this bit is set.
+            if(i<98){
+                int addr=event.y+i;
+                bool write=dots[p[node+195]]>0.0;
+                float v;
+                if(write || event.z!=0){
+                    v=write ? dots[p[node+2*i+1]]*(1.0/128.0) : 0.0;
+                    saved[addr]=v;
+                } else v=saved[addr];
+                x[p[node+2*i]]=v;
+            }
+        } else {
+            for(int j=i;j<n;j+=128){
+                int a=node+3*j, start=p[a+1], end=start+3*p[a+2];
+                precise float sum=0.0;
+                for(int k=start;k<end;k+=3){
+                    int u=p[k], v=p[k+1];
+                    float left=direct==0 ? dots[u&65535] : gather_row(row+2*(u&65535));
+                    float gate=direct==0 ? dots[v&65535] : gather_row(row+2*(v&65535));
+                    left+=float(u>>16);
+                    gate+=float(v>>16);
+                    sum+=left*max(0.0,gate)*float(p[k+2]);
+                }
+                x[p[a]]=sum*0.5;
+            }
+        }
+        memoryBarrierShared();
+        barrier();
+    }
+    if(i<51) {
+        uint seen=event.w!=0 ? ticket : uint(ids[event.x*50+49]);
+        uint ack=seen==ticket ? seen : 0u;
+        result[event.x*51+i]=uvec2(floatBitsToUint(x[p[offsets.z+i]]),ack);
+    }
+}

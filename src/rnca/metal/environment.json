@@ -1,0 +1,9 @@
+{
+  "machine": "arm64",
+  "macos": "15.1",
+  "python": "3.13.11",
+  "torch": "2.16.0",
+  "mps_available": true,
+  "mps_built": true,
+  "fallback": false
+}

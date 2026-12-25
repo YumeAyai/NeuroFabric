@@ -1,0 +1,17 @@
+; UPDATE uses a shared device bank descriptor and the integer register as row selector.
+.object @index : i32 exact
+.entry main
+main:
+    READ %i, @index
+    ADD %i, %i, 1
+    CMP.GT %p, %i, 3
+    BR %p, finish, update
+update:
+    WRITE @index, %i
+    UPDATE %i
+    COMMIT
+    JMP main
+finish:
+    PROJECT
+    OUT %i
+    HALT

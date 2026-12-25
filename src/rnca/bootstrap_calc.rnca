@@ -1,0 +1,70 @@
+; Interpret lines of the form "+12 34", "-12 34", or "*12 34".
+; Operands are nonnegative ASCII decimal words, interpreted modulo 2^32.
+; Emit each result, then trailing status 0 at EOF or -1 on malformed input.
+.machine RNCA
+.version 0.1
+.entry main
+main:
+    IN %opcode
+    CMP.EQ %eof, %opcode, -1
+    BR %eof, exit, reset
+reset:
+    ADD %side, 0, 0
+    ADD %total, 0, 0
+    ADD %seen, 0, 0
+scan:
+    IN %byte
+    CMP.GE %lo, %byte, 48
+    CMP.LE %hi, %byte, 57
+    AND %digit, %lo, %hi
+    BR %digit, accumulate, delimiter
+accumulate:
+    SUB %digit_value, %byte, 48
+    MUL %scaled, %total, 10
+    ADD %total, %scaled, %digit_value
+    ADD %seen, 0, 1
+    JMP scan
+delimiter:
+    BR %seen, classify, invalid
+classify:
+    BR %side, finish_word, first_word
+first_word:
+    CMP.EQ %space, %byte, 32
+    BR %space, next_word, invalid
+next_word:
+    ADD %left, %total, 0
+    ADD %side, 0, 1
+    ADD %total, 0, 0
+    ADD %seen, 0, 0
+    JMP scan
+finish_word:
+    CMP.EQ %newline, %byte, 10
+    CMP.EQ %eof, %byte, -1
+    OR %complete, %newline, %eof
+    BR %complete, dispatch, invalid
+dispatch:
+    CMP.EQ %add, %opcode, 43
+    BR %add, add, check_sub
+check_sub:
+    CMP.EQ %sub, %opcode, 45
+    BR %sub, sub, check_mul
+check_mul:
+    CMP.EQ %mul, %opcode, 42
+    BR %mul, mul, invalid
+add:
+    ADD %result, %left, %total
+    JMP emit
+sub:
+    SUB %result, %left, %total
+    JMP emit
+mul:
+    MUL %result, %left, %total
+emit:
+    OUT %result
+    BR %eof, exit, main
+exit:
+    OUT 0
+    HALT
+invalid:
+    OUT -1
+    HALT

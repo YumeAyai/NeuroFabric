@@ -1,0 +1,16 @@
+# Python dependencies for NeuroFabric.
+#
+# The repository does not vendor these; install them before running the
+# model-side, circuit and GPU scripts.
+
+# Core numerics and the model stack.
+numpy>=1.26
+torch>=2.16
+transformers>=4.57
+safetensors>=0.4
+
+# Fused CUDA/Triton circuit executor (src/circuit/triton_exec.py, src/rnca/rasm_gpu.py).
+triton>=3.0
+
+# Tokenizer used by the P3 text adapters (src/gpu, src/circuit/text.py).
+tokenizers==0.22.2

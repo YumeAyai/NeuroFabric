@@ -1,0 +1,63 @@
+{
+  "cases": 503,
+  "groups": {
+    "widths": 432,
+    "edge": 9,
+    "fallback": 14,
+    "mutated": 47,
+    "recovery": 1
+  },
+  "positions": 29338,
+  "chunk_size": 2543,
+  "accepted": 442,
+  "requested": 61,
+  "checks": 9754,
+  "differences": 0,
+  "isolated_sessions": true,
+  "cancellation": true,
+  "previous": {
+    "graph": {
+      "layers": 17,
+      "dims": 1819,
+      "heads": 6,
+      "ffn_units": 9359,
+      "max_units": 2749,
+      "max_heads": 3
+    },
+    "hidden": 704,
+    "dense_layer_params": 37064524,
+    "layer_nonzero": 107005
+  },
+  "current": {
+    "version": 1,
+    "hidden": 960,
+    "sizes": [
+      768,
+      192,
+      704,
+      2624,
+      2816,
+      192,
+      256,
+      320,
+      896,
+      384,
+      128
+    ],
+    "slots": 929,
+    "graph": {
+      "layers": 11,
+      "dims": 1856,
+      "heads": 1,
+      "ffn_units": 8080,
+      "max_units": 2749,
+      "max_heads": 1
+    },
+    "window": 49,
+    "tco": 248058,
+    "tcc": 248059,
+    "tokenizer_sha256": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+    "dense_layer_params": 27355906,
+    "layer_nonzero": 131726
+  }
+}
